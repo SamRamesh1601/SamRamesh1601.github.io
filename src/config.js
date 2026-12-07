@@ -5,6 +5,8 @@ export const contact = {
   github: 'https://github.com/SamRamesh1601',
   linkedin: 'https://www.linkedin.com/in/ramesh-kumar-0136aa227/',
   whatsapp: '919360908285', // country code + number, digits only
+  // Put your PDF at public/Ramesh-Kumar-Resume.pdf (or change the name here).
+  resume: 'Ramesh-Kumar-Resume.pdf',
 }
 
 export const skills = [

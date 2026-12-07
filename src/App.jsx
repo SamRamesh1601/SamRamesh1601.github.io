@@ -3,6 +3,7 @@ import { contact, skills, projects, services, experience } from './config.js'
 
 const wa = `https://wa.me/${contact.whatsapp}`
 const mail = `mailto:${contact.email}`
+const resumeUrl = `${import.meta.env.BASE_URL}${contact.resume}`
 
 const Icon = {
   github: <path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" />,
@@ -43,8 +44,8 @@ function Section({ id, title, intro, children }) {
   )
 }
 
-const Btn = ({ href, children, primary }) => (
-  <a href={href}
+const Btn = ({ href, children, primary, download }) => (
+  <a href={href} download={download}
      className={`inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition hover:-translate-y-0.5 ${primary ? 'grad-bg text-white' : 'border border-line text-text hover:border-blue'}`}>
     {children}
   </a>
@@ -59,6 +60,7 @@ function Nav() {
         <a href="#top" className="font-bold">Ramesh<span className="grad-text">.dev</span></a>
         <nav className="hidden items-center gap-7 text-sm text-muted md:flex">
           {links.map(([l, h]) => <a key={h} href={h} className="transition hover:text-white">{l}</a>)}
+          <a href={resumeUrl} download className="transition hover:text-white">Resume</a>
           <a href="#contact" className="grad-bg rounded-full px-4 py-2 font-semibold text-white">Contact</a>
         </nav>
         <button className="md:hidden" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -67,7 +69,7 @@ function Nav() {
       </div>
       {open && (
         <nav className="flex flex-col gap-1 border-t border-line px-5 py-3 md:hidden">
-          {[...links, ['Contact', '#contact']].map(([l, h]) => (
+          {[...links, ['Resume', resumeUrl], ['Contact', '#contact']].map(([l, h]) => (
             <a key={h} href={h} onClick={() => setOpen(false)} className="py-2 text-muted hover:text-white">{l}</a>
           ))}
         </nav>
@@ -115,6 +117,7 @@ function Hero() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Btn href="#contact" primary>Let's work together</Btn>
             <Btn href="#projects">Explore my work</Btn>
+            <Btn href={resumeUrl} download>Download resume</Btn>
           </div>
           <div className="mt-8 flex gap-3">
             <Social type="github" href={contact.github} label="GitHub" />
