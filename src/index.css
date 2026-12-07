@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #0c0d11;
+  --color-surface: #13151b;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-text: #e8e9ee;
+  --color-muted: #9a9eab;
+  --color-blue: #4f7cff;
+  --color-violet: #8b5cf6;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { background: var(--color-ink); color: var(--color-text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--color-blue); outline-offset: 3px; border-radius: 6px; }
+
+.grad-text { background: linear-gradient(90deg, var(--color-blue), var(--color-violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.grad-bg { background: linear-gradient(135deg, var(--color-blue), var(--color-violet)); }
+.glass { background: rgba(255, 255, 255, 0.03); border: 1px solid var(--color-line); backdrop-filter: blur(10px); }
+
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+@keyframes drift { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(20px,-24px,0); } }
+.orb { animation: drift 14s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .orb { animation: none; }
+}
