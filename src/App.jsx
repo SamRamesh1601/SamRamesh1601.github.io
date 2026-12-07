@@ -8,7 +8,7 @@ const GITHUB = "https://github.com/SamRamesh1601";
 const LINKEDIN = "https://www.linkedin.com/in/ramesh-kumar-0136aa227/";
 const BASE = import.meta.env.BASE_URL;
 const RESUME = `${BASE}Ramesh-Kumar-Resume.pdf`;
-const PHOTO = `${BASE}ramesh.jpg`;
+const PHOTO = `${BASE}ramesh.png`;
 
 const nav = [["About", "about"], ["Skills", "skills"], ["Projects", "projects"], ["Experience", "experience"], ["Services", "services"], ["Contact", "contact"]];
 const statIcons = ["layers", "users", "briefcase", "zap"];
@@ -264,7 +264,7 @@ function Contact() {
           </div>
           <div className="row">
             <label>Project type<select name="type"><option>Web application</option><option>Mobile app</option><option>SaaS product</option><option>Backend / API</option><option>Automation</option><option>Maintenance & support</option></select></label>
-            <label>Budget range<select name="budget"><option>Under $1,000</option><option>$1,000 – $5,000</option><option>$5,000 – $15,000</option><option>$15,000+</option><option>Not sure yet</option></select></label>
+            <label>Budget range<select name="budget"><option>Under ₹1,000</option><option>₹1,000 – ₹5,000</option><option>₹5,000 – ₹15,000</option><option>₹15,000+</option><option>Not sure yet</option></select></label>
           </div>
           <label>Project description<textarea name="msg" rows="5" required /></label>
           <button className="btn p" type="submit"><Icon n="send" size={18} />Send Inquiry</button>
